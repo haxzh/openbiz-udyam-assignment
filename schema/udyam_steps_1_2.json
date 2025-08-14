@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "source": "https://udyamregistration.gov.in/UdyamRegistration.aspx",
+    "generated_at": "2025-08-14T15:43:38.346569Z",
+    "notes": "This is a fallback schema if live scraping fails."
+  },
+  "steps": [
+    {
+      "id": 1,
+      "title": "Aadhaar + OTP Validation",
+      "fields": [
+        {
+          "name": "aadhaar",
+          "label": "Aadhaar Number",
+          "type": "text",
+          "placeholder": "12-digit Aadhaar",
+          "validation": {
+            "regex": "^[0-9]{12}$",
+            "message": "Enter a valid 12 digit Aadhaar number"
+          }
+        },
+        {
+          "name": "name",
+          "label": "Applicant Name",
+          "type": "text",
+          "placeholder": "Full name (as per Aadhaar)",
+          "validation": {
+            "regex": "^[A-Za-z ]{3,50}$",
+            "message": "Letters and spaces only"
+          }
+        },
+        {
+          "name": "otp",
+          "label": "OTP",
+          "type": "text",
+          "placeholder": "6-digit OTP",
+          "validation": {
+            "regex": "^[0-9]{6}$",
+            "message": "Enter 6 digit OTP"
+          }
+        },
+        {
+          "name": "consent",
+          "label": "I agree to the declaration",
+          "type": "checkbox",
+          "validation": {
+            "required": true,
+            "message": "Consent is required"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "PAN Validation & Details",
+      "fields": [
+        {
+          "name": "pan",
+          "label": "PAN",
+          "type": "text",
+          "placeholder": "ABCDE1234F",
+          "validation": {
+            "regex": "^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$",
+            "message": "Invalid PAN format"
+          }
+        },
+        {
+          "name": "org_name",
+          "label": "Enterprise Name",
+          "type": "text",
+          "placeholder": "Your enterprise name",
+          "validation": {
+            "minLength": 3
+          }
+        },
+        {
+          "name": "pincode",
+          "label": "PIN Code",
+          "type": "text",
+          "placeholder": "e.g., 110001",
+          "validation": {
+            "regex": "^[1-9][0-9]{5}$",
+            "message": "Enter a valid 6-digit PIN code"
+          }
+        },
+        {
+          "name": "state",
+          "label": "State",
+          "type": "text",
+          "placeholder": "Auto-filled from PIN (editable)",
+          "dynamicFrom": "pincode"
+        },
+        {
+          "name": "city",
+          "label": "District/City",
+          "type": "text",
+          "placeholder": "Auto-filled from PIN (editable)",
+          "dynamicFrom": "pincode"
+        },
+        {
+          "name": "mobile",
+          "label": "Mobile",
+          "type": "text",
+          "placeholder": "10-digit mobile number",
+          "validation": {
+            "regex": "^[6-9][0-9]{9}$",
+            "message": "Enter a valid Indian mobile number"
+          }
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "email",
+          "placeholder": "you@example.com"
+        }
+      ]
+    }
+  ]
+}

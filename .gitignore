@@ -1,0 +1,10 @@
+.venv
+node_modules
+__pycache__
+dist
+build
+*.sqlite
+*.db
+.env
+.env.local
+.data

@@ -1,0 +1,8 @@
+# Frontend (Next.js)
+FROM node:20-alpine
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json* frontend/tsconfig.json frontend/next.config.mjs frontend/.env.local.example /app/
+RUN npm install || true
+COPY frontend /app
+EXPOSE 3000
+CMD [ "npm", "run", "dev" ]
